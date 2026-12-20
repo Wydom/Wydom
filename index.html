@@ -49,9 +49,8 @@ a{color:inherit}
 .hero{
   min-height:92vh;display:flex;flex-direction:column;
   background:
-    linear-gradient(180deg,rgba(21,13,46,.55),rgba(21,13,46,.15) 45%,rgba(21,13,46,.92)),
-    linear-gradient(120deg,rgba(123,79,214,.50),rgba(59,111,224,.25) 40%,rgba(216,57,63,.25) 70%,rgba(243,154,74,.35)),
-    url("photo.jpg") center/cover no-repeat;
+        linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 45%,rgba(21,13,46,.95)),
+    url("Tom_BW.jpg") center/cover no-repeat;
 }
 header{padding:1.2rem 0}
 nav{display:flex;gap:1.6rem;justify-content:flex-end;flex-wrap:wrap}
@@ -121,6 +120,7 @@ footer{padding:3rem 0 2.5rem;opacity:.65;font-size:.9rem}
   .ecouter{display:none}
   .vignette{width:56px}
 }
+@media (max-width:700px){.hero{background-position:center,68% center}}
 </style>
 </head>
 <body>
