@@ -120,6 +120,20 @@ footer{padding:3rem 0 2.5rem;opacity:.65;font-size:.9rem}
   .ecouter{display:none}
   .vignette{width:56px}
 }
+/* Arrivée sur le site : tout glisse en place, du flou au net */
+@keyframes arrivee{
+  from{opacity:0;transform:translateY(28px);filter:blur(14px)}
+  to{opacity:1;transform:none;filter:blur(0)}
+}
+.hero header,.hero h1,.hero p,.hero .btn{
+  animation:arrivee 1.2s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero h1{animation-delay:.15s}
+.hero p{animation-delay:.4s}
+.hero .btn{animation-delay:.65s}
+@media (prefers-reduced-motion:reduce){
+  .hero header,.hero h1,.hero p,.hero .btn{animation:none}
+}
 @media (max-width:700px){.hero{background-position:center,68% center}}
 </style>
 </head>
@@ -196,8 +210,9 @@ footer{padding:3rem 0 2.5rem;opacity:.65;font-size:.9rem}
     <section id="a-propos">
       <h2>À propos</h2>
       <div class="texte">
-        <p>Je m’appelle Wydom. Je fais du pop rock, folk et indie avec un côté planant, quelque part entre les guitares et les synthés qui flottent.</p>
+        <p>Je m’appelle Tom ou plus communément "Wydom". Je fais du pop rock, folk et indie avec un côté planant, quelque part entre les guitares et les synthés qui flottent.</p>
         <p>J’écris, j’enregistre et je mixe mes morceaux moi-même, sous Logic Pro, en parallèle de mes études d’ingénieur du son. Ce que j’aime avant tout, c’est partager la musique avec des gens.</p>
+          <p>Le but du projet de Wydom est d'explorer, de faire voyager, rêver, faire danser comme émouvoir, car j'aime me diversifier et c'est ce que j'aime dans la liberté de la musique.</p>
       </div>
     </section>
 
