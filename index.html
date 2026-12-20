@@ -243,10 +243,20 @@ footer{padding:3rem 0 2.5rem;opacity:.65;font-size:.9rem}
   <div class="wrap">© 2026 Wydom</div>
 </footer>
 
-     <script>
+<script>
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('section:not(#contact)').forEach(s=>io.observe(s));
+</script>
+
+<script>
+// Au rechargement, on repart toujours tout en haut de la page
+if('scrollRestoration' in history){history.scrollRestoration='manual'}
+const nav=performance.getEntriesByType('navigation')[0];
+if(nav&&nav.type==='reload'){history.replaceState(null,'',location.pathname+location.search)}
+window.addEventListener('load',()=>{
+  if(!location.hash){window.scrollTo({top:0,left:0,behavior:'instant'})}
+});
 </script>
      
 </body>
