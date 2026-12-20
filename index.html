@@ -134,6 +134,15 @@ footer{padding:3rem 0 2.5rem;opacity:.65;font-size:.9rem}
 @media (prefers-reduced-motion:reduce){
   .hero header,.hero h1,.hero p,.hero .btn{animation:none}
 }
+/* Sections : du flou au net, sans bouger (Contact reste fixe) */
+.js section:not(#contact){
+  opacity:0;filter:blur(12px);
+  transition:opacity 1s ease,filter 1s ease;
+}
+.js section:not(#contact).visible{opacity:1;filter:none}
+@media (prefers-reduced-motion:reduce){
+  .js section:not(#contact){opacity:1;filter:none;transition:none}
+}
 @media (max-width:700px){.hero{background-position:center,68% center}}
 </style>
 </head>
@@ -234,5 +243,11 @@ footer{padding:3rem 0 2.5rem;opacity:.65;font-size:.9rem}
   <div class="wrap">© 2026 Wydom</div>
 </footer>
 
+     <script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('section:not(#contact)').forEach(s=>io.observe(s));
+</script>
+     
 </body>
 </html>
