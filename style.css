@@ -12,17 +12,50 @@ body{
   font-family:var(--texte);color:var(--creme);background:var(--nuit);
   line-height:1.65;font-size:1.05rem;min-height:100vh;overflow-x:hidden;
 }
-/* Halos de couleur qui dérivent doucement en fond de page */
-body::before{
-  content:"";position:fixed;inset:-20%;z-index:-1;
-  background:
-    radial-gradient(40% 40% at 20% 25%,rgba(123,79,214,.50),transparent 70%),
-    radial-gradient(35% 35% at 80% 20%,rgba(59,111,224,.40),transparent 70%),
-    radial-gradient(45% 45% at 70% 80%,rgba(216,57,63,.35),transparent 70%),
-    radial-gradient(30% 30% at 15% 85%,rgba(243,154,74,.30),transparent 70%);
-  animation:derive 40s ease-in-out infinite alternate;
+/* Halos de couleur qui dérivent et se croisent vraiment */
+body::before,
+body::after{
+  content:"";
+  position:fixed;
+  inset:-35%;
+  z-index:-1;
+  pointer-events:none;
+  will-change:transform;
 }
-@keyframes derive{to{transform:translate(4%,-3%) rotate(6deg) scale(1.08)}}
+
+body::before{
+  background:
+    radial-gradient(38% 38% at 18% 25%, rgba(123,79,214,.62), transparent 70%),
+    radial-gradient(36% 36% at 82% 22%, rgba(59,111,224,.52), transparent 70%),
+    radial-gradient(42% 42% at 72% 82%, rgba(216,57,63,.45), transparent 70%);
+  animation:halo-a 16s ease-in-out infinite alternate;
+}
+
+body::after{
+  background:
+    radial-gradient(34% 34% at 22% 82%, rgba(243,154,74,.46), transparent 70%),
+    radial-gradient(32% 32% at 62% 36%, rgba(123,79,214,.38), transparent 70%),
+    radial-gradient(30% 30% at 88% 72%, rgba(59,111,224,.36), transparent 70%);
+  mix-blend-mode:screen;
+  animation:halo-b 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes halo-a{
+  0%   {transform:translate3d(-8%, -6%, 0) rotate(0deg) scale(1)}
+  50%  {transform:translate3d(9%, 5%, 0) rotate(14deg) scale(1.16)}
+  100% {transform:translate3d(-4%, 10%, 0) rotate(-10deg) scale(1.06)}
+}
+
+@keyframes halo-b{
+  0%   {transform:translate3d(10%, -8%, 0) rotate(0deg) scale(1.05)}
+  50%  {transform:translate3d(-11%, 6%, 0) rotate(-18deg) scale(1.22)}
+  100% {transform:translate3d(5%, -10%, 0) rotate(12deg) scale(0.96)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  body::before,body::after{animation:none}
+  html{scroll-behavior:auto}
+}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}html{scroll-behavior:auto}}
 
 a{color:inherit}
@@ -157,19 +190,6 @@ h1.titre-page{font-size:clamp(2.8rem,9vw,5rem);line-height:1;letter-spacing:0;te
 .galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
 .photo{width:100%;aspect-ratio:4/3;border-radius:6px;object-fit:cover}
 /* Fond de couleurs plus présent, qui ondule lentement */
-body::before{
-  background:
-    radial-gradient(38% 38% at 18% 22%,rgba(216,57,63,.55),transparent 70%),
-    radial-gradient(36% 36% at 82% 18%,rgba(59,111,224,.55),transparent 70%),
-    radial-gradient(42% 42% at 72% 82%,rgba(243,154,74,.50),transparent 70%),
-    radial-gradient(34% 34% at 14% 84%,rgba(123,79,214,.45),transparent 70%);
-  animation:ondule 22s ease-in-out infinite alternate;
-}
-@keyframes ondule{
-  0%{transform:translate(0,0) rotate(0) scale(1)}
-  50%{transform:translate(-5%,4%) rotate(8deg) scale(1.15)}
-  100%{transform:translate(5%,-4%) rotate(-6deg) scale(1.08)}
-}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
 
 /* Pochette du titre récent : elle se détache au survol */
