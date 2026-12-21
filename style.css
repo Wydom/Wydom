@@ -156,3 +156,25 @@ h1.titre-page{font-size:clamp(2.8rem,9vw,5rem);line-height:1;letter-spacing:0;te
 .paroles{white-space:pre-line;max-width:62ch}
 .galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
 .photo{width:100%;aspect-ratio:4/3;border-radius:6px;object-fit:cover}
+/* Fond de couleurs plus présent, qui ondule lentement */
+body::before{
+  background:
+    radial-gradient(38% 38% at 18% 22%,rgba(216,57,63,.55),transparent 70%),
+    radial-gradient(36% 36% at 82% 18%,rgba(59,111,224,.55),transparent 70%),
+    radial-gradient(42% 42% at 72% 82%,rgba(243,154,74,.50),transparent 70%),
+    radial-gradient(34% 34% at 14% 84%,rgba(123,79,214,.45),transparent 70%);
+  animation:ondule 22s ease-in-out infinite alternate;
+}
+@keyframes ondule{
+  0%{transform:translate(0,0) rotate(0) scale(1)}
+  50%{transform:translate(-5%,4%) rotate(8deg) scale(1.15)}
+  100%{transform:translate(5%,-4%) rotate(-6deg) scale(1.08)}
+}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* Pochette du titre récent : elle se détache au survol */
+.sortie .pochette{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+.sortie .pochette:hover{
+  transform:translateY(-10px) scale(1.04) rotate(-1deg);
+  box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 60px rgba(243,154,74,.35),0 0 90px rgba(59,111,224,.25);
+}
