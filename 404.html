@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link rel="icon" type="image/png" href="images/favicon.png?v=6">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable – Wydom</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<!-- Chemins absolus (/Wydom/...) : cette page s'affiche à n'importe quelle adresse perdue du site -->
+<link rel="stylesheet" href="/Wydom/css/style.css">
+<style>
+.fond404{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(21,13,46,.85)),url("/Wydom/images/Tom_BW.jpg") 68% center/cover no-repeat}
+.centre404{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;gap:1.4rem}
+.num404{font-size:clamp(6rem,28vw,16rem);line-height:.9;letter-spacing:0;background:linear-gradient(120deg,var(--orange),var(--rouge) 40%,var(--violet) 70%,var(--bleu));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.centre404 p{font-size:1.3rem;max-width:26ch}
+</style>
+</head>
+<body>
+<div class="fond404"></div>
+<main class="centre404">
+  <h1 class="num404">404</h1>
+  <p>Oups, je crois que cette page t'a perdue.</p>
+  <a class="btn" href="/Wydom/">Revenir à l’accueil</a>
+</main>
+</body>
+</html>
