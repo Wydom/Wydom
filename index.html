@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wydom - Musique</title>
-<link rel="icon" type="image/png" href="images/favicon.png?v=9">
-<link rel="shortcut icon" href="images/favicon.png?v=9">
-<link rel="apple-touch-icon" href="images/favicon.png?v=9">
+<link rel="icon" type="image/png" href="/Wydom/images/favicon.png?v=7">
+<link rel="shortcut icon" href="/Wydom/images/favicon.png?v=7">
+<link rel="apple-touch-icon" href="/Wydom/images/favicon.png?v=7">
 <meta name="description" content="Wydom, artiste pop rock planant basé à Nantes. Découvre Mr. Flower et tous ses titres.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wydom">
@@ -213,59 +213,6 @@ window.addEventListener('load',()=>{
   if(!location.hash){window.scrollTo({top:0,left:0,behavior:'instant'})}
 });
 </script>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-  const transition = document.querySelector(".page-transition");
-
-  if (!transition) return;
-
-  // Faire apparaître progressivement la page
-  requestAnimationFrame(() => {
-    transition.classList.add("is-visible");
-  });
-
-  // Intercepter uniquement les liens vers les pages du site
-  document.addEventListener("click", (event) => {
-
-    const link = event.target.closest("a");
-
-    if (!link) return;
-
-    if (
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.altKey ||
-      link.target === "_blank" ||
-      link.hasAttribute("download")
-    ) return;
-
-    const url = new URL(link.href, window.location.href);
-
-    // Ne pas toucher aux liens externes
-    if (url.origin !== window.location.origin) return;
-
-    // Ne pas toucher aux ancres de la page actuelle
-    if (
-      url.pathname === window.location.pathname &&
-      url.search === window.location.search
-    ) return;
-
-    event.preventDefault();
-
-    transition.classList.remove("is-visible");
-    transition.classList.add("is-leaving");
-
-    setTimeout(() => {
-      window.location.href = url.href;
-    }, 450);
-
-  });
-
-});
-</script>
+     
 </body>
-<div class="page-transition"></div>
 </html>
