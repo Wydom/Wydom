@@ -37,5 +37,59 @@ Saute une ligne entre les couplets.</div>
 <div class="liens" style="margin-top:2.5rem"><a class="btn" href="https://open.spotify.com/track/1b1MrIbXo0tZ8xJ2SZgw0t" target="_blank" rel="noopener noreferrer">Écouter sur Spotify</a></div>
 </section></div></main>
 <footer><div class="wrap">© 2026 Wydom</div></footer>
-</body>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const transition = document.querySelector(".page-transition");
+
+  if (!transition) return;
+
+  // Faire apparaître progressivement la page
+  requestAnimationFrame(() => {
+    transition.classList.add("is-visible");
+  });
+
+  // Intercepter uniquement les liens vers les pages du site
+  document.addEventListener("click", (event) => {
+
+    const link = event.target.closest("a");
+
+    if (!link) return;
+
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      link.target === "_blank" ||
+      link.hasAttribute("download")
+    ) return;
+
+    const url = new URL(link.href, window.location.href);
+
+    // Ne pas toucher aux liens externes
+    if (url.origin !== window.location.origin) return;
+
+    // Ne pas toucher aux ancres de la page actuelle
+    if (
+      url.pathname === window.location.pathname &&
+      url.search === window.location.search
+    ) return;
+
+    event.preventDefault();
+
+    transition.classList.remove("is-visible");
+    transition.classList.add("is-leaving");
+
+    setTimeout(() => {
+      window.location.href = url.href;
+    }, 450);
+
+  });
+
+});
+</script>
+</body>    
+<div class="page-transition"></div>
 </html>
