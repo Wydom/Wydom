@@ -239,8 +239,21 @@ h1.titre-page{font-size:clamp(2.8rem,9vw,5rem);line-height:1;letter-spacing:0;te
 @media (max-width:700px){
   .ep-titres{margin-left:70px} /* 56px vignette + gap mobile */
 }
+/* Galerie : la photo se détache au survol, comme la pochette de Mr. Flower */
 .galerie a{display:block}
-.galerie .photo{cursor:zoom-in}
-.lightbox{position:fixed;inset:0;z-index:50;background:rgba(10,6,24,.92);display:none;align-items:center;justify-content:center;padding:1.5rem;cursor:zoom-out}
-.lightbox.ouvert{display:flex}
-.lightbox img{max-width:100%;max-height:100%;border-radius:6px}
+.galerie .photo{cursor:zoom-in;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+.galerie a:hover .photo{transform:translateY(-8px) scale(1.03);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 50px rgba(243,154,74,.25),0 0 70px rgba(59,111,224,.2)}
+
+/* Agrandissement : fond noir, photo en relief, flèches */
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:4.5rem 1rem 3.5rem}
+.lightbox.ouvert{display:flex;animation:lbfond .35s ease}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 70px rgba(243,154,74,.25),0 0 90px rgba(123,79,214,.25);animation:lbphoto .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes lbfond{from{opacity:0}to{opacity:1}}
+@keyframes lbphoto{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+.lb-btn{position:absolute;background:rgba(247,236,223,.1);color:var(--creme);border:0;border-radius:50%;width:3rem;height:3rem;font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .3s ease}
+.lb-btn:hover{background:var(--orange);color:var(--nuit)}
+.lb-prev{left:1rem;top:50%;transform:translateY(-50%)}
+.lb-next{right:1rem;top:50%;transform:translateY(-50%)}
+.lb-close{top:1rem;right:1rem}
+.lb-compteur{position:absolute;bottom:1rem;left:0;right:0;text-align:center;font-size:.95rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){.lightbox.ouvert,.lightbox img{animation:none}}
