@@ -257,3 +257,35 @@ h1.titre-page{font-size:clamp(2.8rem,9vw,5rem);line-height:1;letter-spacing:0;te
 .lb-close{top:1rem;right:1rem}
 .lb-compteur{position:absolute;bottom:1rem;left:0;right:0;text-align:center;font-size:.95rem;opacity:.75}
 @media (prefers-reduced-motion:reduce){.lightbox.ouvert,.lightbox img{animation:none}}
+
+/* =====================================
+   TRANSITION DOUCE ENTRE LES PAGES
+   ===================================== */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--nuit);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 450ms ease;
+}
+
+/* Apparition de la nouvelle page */
+.page-transition.is-visible {
+  opacity: 0;
+}
+
+/* Départ vers une autre page */
+.page-transition.is-leaving {
+  opacity: 1;
+}
+
+/* Respect des préférences de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    transition-duration: 0.01ms;
+  }
+}
+
