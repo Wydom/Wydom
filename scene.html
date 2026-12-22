@@ -39,5 +39,12 @@
 <div class="liens" style="margin-top:1.4rem"><a class="btn" href="documents/dossier-presse.pdf" download>Télécharger le dossier de presse (PDF)</a></div>
 </section></div></main>
 <footer><div class="wrap">© 2026 Wydom</div></footer>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
+document.querySelectorAll('.galerie a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lbi.src=a.href;lbi.alt=a.querySelector('img').alt;lb.classList.add('ouvert')}));
+lb.addEventListener('click',()=>lb.classList.remove('ouvert'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('ouvert')});
+</script>
 </body>
 </html>
