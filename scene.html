@@ -39,12 +39,26 @@
 <div class="liens" style="margin-top:1.4rem"><a class="btn" href="documents/dossier-presse-shéma.pdf" download>Télécharger le dossier de presse (PDF)</a></div>
 </section></div></main>
 <footer><div class="wrap">© 2026 Wydom</div></footer>
-<div class="lightbox" id="lightbox"><img alt=""></div>
+<div class="lightbox" id="lightbox">
+  <button class="lb-btn lb-close" id="lb-close" aria-label="Fermer">×</button>
+  <button class="lb-btn lb-prev" id="lb-prev" aria-label="Photo précédente">‹</button>
+  <img alt="">
+  <button class="lb-btn lb-next" id="lb-next" aria-label="Photo suivante">›</button>
+  <div class="lb-compteur" id="lb-compteur"></div>
+</div>
 <script>
-const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
-document.querySelectorAll('.galerie a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lbi.src=a.href;lbi.alt=a.querySelector('img').alt;lb.classList.add('ouvert')}));
-lb.addEventListener('click',()=>lb.classList.remove('ouvert'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('ouvert')});
+const liens=[...document.querySelectorAll('.galerie a')],lb=document.getElementById('lightbox'),lbi=lb.querySelector('img'),cpt=document.getElementById('lb-compteur');
+let n=0,x0=null;
+function voir(i){n=(i+liens.length)%liens.length;lbi.src=liens[n].href;lbi.alt=liens[n].querySelector('img').alt;cpt.textContent=(n+1)+' / '+liens.length;lb.classList.add('ouvert');lbi.style.animation='none';lbi.offsetHeight;lbi.style.animation=''}
+function fermer(){lb.classList.remove('ouvert')}
+liens.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();voir(i)}));
+document.getElementById('lb-prev').onclick=e=>{e.stopPropagation();voir(n-1)};
+document.getElementById('lb-next').onclick=e=>{e.stopPropagation();voir(n+1)};
+document.getElementById('lb-close').onclick=fermer;
+lb.addEventListener('click',e=>{if(e.target===lb)fermer()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('ouvert'))return;if(e.key==='Escape')fermer();if(e.key==='ArrowLeft')voir(n-1);if(e.key==='ArrowRight')voir(n+1)});
+lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)voir(d<0?n+1:n-1);x0=null});
 </script>
 </body>
 </html>
